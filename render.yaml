@@ -1,0 +1,19 @@
+# Render Blueprint for ItemSort Studio Backend (FastAPI + PostgreSQL)
+services:
+  - type: web
+    name: itemsort-studio-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Paste your Neon / Supabase / Render PostgreSQL URL
+      - key: CORS_ORIGINS
+        sync: false # Set to your live Netlify URL, e.g. https://itemsort-studio.netlify.app
+      - key: SEED_ON_STARTUP
+        value: "false"
+      - key: MAX_BULK_ITEMS
+        value: "10000"
+

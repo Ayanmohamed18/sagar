@@ -1,0 +1,15 @@
+# Netlify configuration for ItemSort Studio Frontend
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single Page App fallback so client routes always serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
